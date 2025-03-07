@@ -1,11 +1,12 @@
 {
   "dockerfile_lines": [],
   "graphs": {
-    "agent": ["./fact_checker_agent/agent.py:graph"]
+    "starter_agent": "./starter_agent/agent.py:graph",
+    "fact_checker_agent": "./fact_checker_agent/agent.py:graph"
   },
   "env": ".env",
   "python_version": "3.12",
   "dependencies": [
-    "./fact_checker_agent"
+    "."
   ]
 }
