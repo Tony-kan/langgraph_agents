@@ -1,0 +1,259 @@
+[
+    {
+        "label": "lru_cache",
+        "importPath": "functools",
+        "description": "functools",
+        "isExtraImport": true,
+        "detail": "functools",
+        "documentation": {}
+    },
+    {
+        "label": "ChatAnthropic",
+        "importPath": "langchain_anthropic",
+        "description": "langchain_anthropic",
+        "isExtraImport": true,
+        "detail": "langchain_anthropic",
+        "documentation": {}
+    },
+    {
+        "label": "ChatOpenAI",
+        "importPath": "langchain_openai",
+        "description": "langchain_openai",
+        "isExtraImport": true,
+        "detail": "langchain_openai",
+        "documentation": {}
+    },
+    {
+        "label": "ChatOllama",
+        "importPath": "langchain_ollama",
+        "description": "langchain_ollama",
+        "isExtraImport": true,
+        "detail": "langchain_ollama",
+        "documentation": {}
+    },
+    {
+        "label": "ChatDeepSeek",
+        "importPath": "langchain_deepseek",
+        "description": "langchain_deepseek",
+        "isExtraImport": true,
+        "detail": "langchain_deepseek",
+        "documentation": {}
+    },
+    {
+        "label": "tools",
+        "importPath": "starter_agent.utils.tools",
+        "description": "starter_agent.utils.tools",
+        "isExtraImport": true,
+        "detail": "starter_agent.utils.tools",
+        "documentation": {}
+    },
+    {
+        "label": "ToolNode",
+        "importPath": "langgraph.prebuilt",
+        "description": "langgraph.prebuilt",
+        "isExtraImport": true,
+        "detail": "langgraph.prebuilt",
+        "documentation": {}
+    },
+    {
+        "label": "add_messages",
+        "importPath": "langgraph.graph",
+        "description": "langgraph.graph",
+        "isExtraImport": true,
+        "detail": "langgraph.graph",
+        "documentation": {}
+    },
+    {
+        "label": "MessagesState",
+        "importPath": "langgraph.graph",
+        "description": "langgraph.graph",
+        "isExtraImport": true,
+        "detail": "langgraph.graph",
+        "documentation": {}
+    },
+    {
+        "label": "StateGraph",
+        "importPath": "langgraph.graph",
+        "description": "langgraph.graph",
+        "isExtraImport": true,
+        "detail": "langgraph.graph",
+        "documentation": {}
+    },
+    {
+        "label": "END",
+        "importPath": "langgraph.graph",
+        "description": "langgraph.graph",
+        "isExtraImport": true,
+        "detail": "langgraph.graph",
+        "documentation": {}
+    },
+    {
+        "label": "BaseMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "TypedDict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Annotated",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "TypedDict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Literal",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "TavilySearchResults",
+        "importPath": "langchain_community.tools.tavily_search ",
+        "description": "langchain_community.tools.tavily_search ",
+        "isExtraImport": true,
+        "detail": "langchain_community.tools.tavily_search ",
+        "documentation": {}
+    },
+    {
+        "label": "call_model",
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "isExtraImport": true,
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "tool_node",
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "isExtraImport": true,
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "should_continue",
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "isExtraImport": true,
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "AgentState",
+        "importPath": "starter_agent.utils.state",
+        "description": "starter_agent.utils.state",
+        "isExtraImport": true,
+        "detail": "starter_agent.utils.state",
+        "documentation": {}
+    },
+    {
+        "label": "should_continue",
+        "kind": 2,
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "peekOfCode": "def should_continue(state):\n    messages = state[\"messages\"]\n    last_message = messages[-1]\n    # If there are no tool calls, then we finish\n    if not last_message.tool_calls:\n        return \"end\"\n    # Otherwise if there is, we continue\n    else:\n        return \"continue\"\nsystem_prompt = \"\"\"Be a helpful Assistantt\"\"\"",
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "call_model",
+        "kind": 2,
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "peekOfCode": "def call_model(state,config):\n    messages = state[\"messages\"]\n    messages = [{\"role\":\"system\",\"content\":system_prompt}] + messages\n    model_name = config.get('configurable',{}).get(\"model_name\",\"gpt-3.5-turbo\")\n    model = _get_model(model_name)\n    response = model.invoke(messages)\n    return {\"messages\":[response]}\n# Define the function to execute tools\ntool_node = ToolNode(tools)",
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "system_prompt",
+        "kind": 5,
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "peekOfCode": "system_prompt = \"\"\"Be a helpful Assistantt\"\"\"\n# Define the function that calls the model\ndef call_model(state,config):\n    messages = state[\"messages\"]\n    messages = [{\"role\":\"system\",\"content\":system_prompt}] + messages\n    model_name = config.get('configurable',{}).get(\"model_name\",\"gpt-3.5-turbo\")\n    model = _get_model(model_name)\n    response = model.invoke(messages)\n    return {\"messages\":[response]}\n# Define the function to execute tools",
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "tool_node",
+        "kind": 5,
+        "importPath": "starter_agent.utils.nodes",
+        "description": "starter_agent.utils.nodes",
+        "peekOfCode": "tool_node = ToolNode(tools)",
+        "detail": "starter_agent.utils.nodes",
+        "documentation": {}
+    },
+    {
+        "label": "AgentState",
+        "kind": 6,
+        "importPath": "starter_agent.utils.state",
+        "description": "starter_agent.utils.state",
+        "peekOfCode": "class AgentState(TypedDict):\n    messages:Annotated[Sequence[BaseMessage],add_messages]",
+        "detail": "starter_agent.utils.state",
+        "documentation": {}
+    },
+    {
+        "label": "tools",
+        "kind": 5,
+        "importPath": "starter_agent.utils.tools",
+        "description": "starter_agent.utils.tools",
+        "peekOfCode": "tools = [TavilySearchResults(max_results=5)]",
+        "detail": "starter_agent.utils.tools",
+        "documentation": {}
+    },
+    {
+        "label": "GraphConfig",
+        "kind": 6,
+        "importPath": "starter_agent.agent",
+        "description": "starter_agent.agent",
+        "peekOfCode": "class GraphConfig(TypedDict):\n    model_name:Literal[\"gpt-3.5-turbo\",\"gpt-4o\",\"claude-3-sonnet-20240229\",\"llama3:latest\",\"deepseek-r1:latest\"]\n# Define a new graph\nworkflow = StateGraph(AgentState,config_schema=GraphConfig)\n# Define the two nodes we will cycle between\nworkflow.add_node(\"fact_checker_agent\",call_model)\nworkflow.add_node(\"search_web\",tool_node)\nworkflow.set_entry_point(\"fact_checker_agent\")\nworkflow.add_conditional_edges(\n    \"fact_checker_agent\",",
+        "detail": "starter_agent.agent",
+        "documentation": {}
+    },
+    {
+        "label": "workflow",
+        "kind": 5,
+        "importPath": "starter_agent.agent",
+        "description": "starter_agent.agent",
+        "peekOfCode": "workflow = StateGraph(AgentState,config_schema=GraphConfig)\n# Define the two nodes we will cycle between\nworkflow.add_node(\"fact_checker_agent\",call_model)\nworkflow.add_node(\"search_web\",tool_node)\nworkflow.set_entry_point(\"fact_checker_agent\")\nworkflow.add_conditional_edges(\n    \"fact_checker_agent\",\n    should_continue,\n    {\n        \"continue\":\"search_web\",",
+        "detail": "starter_agent.agent",
+        "documentation": {}
+    },
+    {
+        "label": "graph",
+        "kind": 5,
+        "importPath": "starter_agent.agent",
+        "description": "starter_agent.agent",
+        "peekOfCode": "graph = workflow.compile()",
+        "detail": "starter_agent.agent",
+        "documentation": {}
+    }
+]
