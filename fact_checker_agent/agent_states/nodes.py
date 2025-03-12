@@ -28,11 +28,17 @@ def route(state):
 
     current_step = next((step for step in state["steps"] if step["status"] == "pending"), None)
 
+    # if not current_step:
+    #     return "summarizer_node"
+
     if not current_step:
-        return "summarizer_node"
+        return "decomposing_node"
 
     if current_step["type"] == "search":
         return "search_node"
+    
+    # elif current_step["type"] == "decomposing":
+    #     return "decomposing_node"
 
     raise ValueError(f"Unknown step type: {current_step['type']}")
 

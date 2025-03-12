@@ -19,7 +19,7 @@ async def search_node(state: AgentState, config: RunnableConfig):
     The search node is responsible for searching the internet for information.
     """
     tavily_tool = TavilySearchResults(
-        max_results=10,
+        max_results=5,
         search_depth="advanced",
         include_answer=True,
         include_raw_content=True,
