@@ -19,7 +19,7 @@ async def search_node(state: AgentState, config: RunnableConfig):
     The search node is responsible for searching the internet for information.
     """
     tavily_tool = TavilySearchResults(
-        max_results=5,
+        max_results=3,
         search_depth="advanced",
         include_answer=True,
         include_raw_content=True,
@@ -27,6 +27,8 @@ async def search_node(state: AgentState, config: RunnableConfig):
     )
 
     current_step = next((step for step in state["steps"] if step["status"] == "pending"), None)
+    # current_step = next((step for step in state["steps"] if step.get("status") == "pending"), None)
+
 
     if current_step is None:
         raise ValueError("No step to search for")
@@ -57,7 +59,7 @@ async def search_node(state: AgentState, config: RunnableConfig):
 
     tool_msg = tavily_tool.invoke(response.tool_calls[0])
 
-    current_step["search_result"] = json.loads(tool_msg.content)
+    current_step["search_result"] = json.loads([tool_msg.content,wp.page])
     current_step["updates"] = [*current_step["updates"],"Extracting information..."]
 
     return state

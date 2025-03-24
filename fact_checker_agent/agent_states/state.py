@@ -12,7 +12,6 @@ class Step(TypedDict):
     description: str
     status: str
     type: str
-    description: str
     search_result: Optional[str]
     result: Optional[str]
     updates: Optional[List[str]]

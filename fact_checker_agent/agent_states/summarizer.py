@@ -126,7 +126,7 @@ async def summarize_node(state: AgentState, config: RunnableConfig):
         The system has performed a series of steps to decompose the user's claim.
         These are all of the steps: {json.dumps(state["steps"])}
 
-        Based on the decomposed data, please produce the final output exactly in the following format:
+        Based on the decomposed data from final result, please produce the final output exactly in the following format:
 
         true: <supported claim text>
         false: <unsupported claim text>

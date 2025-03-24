@@ -113,14 +113,6 @@
         "documentation": {}
     },
     {
-        "label": "AgentState",
-        "importPath": "fact_checker_agent.agent_states.state",
-        "description": "fact_checker_agent.agent_states.state",
-        "isExtraImport": true,
-        "detail": "fact_checker_agent.agent_states.state",
-        "documentation": {}
-    },
-    {
         "label": "HumanMessage",
         "importPath": "langchain_core.messages",
         "description": "langchain_core.messages",
@@ -619,6 +611,14 @@
         "documentation": {}
     },
     {
+        "label": "ChatGoogleGenerativeAI",
+        "importPath": "langchain_google_genai",
+        "description": "langchain_google_genai",
+        "isExtraImport": true,
+        "detail": "langchain_google_genai",
+        "documentation": {}
+    },
+    {
         "label": "fact_checker_agent.utils.prompts",
         "kind": 6,
         "isExtraImport": true,
@@ -685,14 +685,6 @@
         "documentation": {}
     },
     {
-        "label": "web_search",
-        "importPath": "fact_checker_agent.agent_states.search",
-        "description": "fact_checker_agent.agent_states.search",
-        "isExtraImport": true,
-        "detail": "fact_checker_agent.agent_states.search",
-        "documentation": {}
-    },
-    {
         "label": "steps_node",
         "importPath": "fact_checker_agent.agent_states.steps",
         "description": "fact_checker_agent.agent_states.steps",
@@ -748,14 +740,6 @@
         "description": "copilotkit.integrations.fastapi",
         "isExtraImport": true,
         "detail": "copilotkit.integrations.fastapi",
-        "documentation": {}
-    },
-    {
-        "label": "fack_check",
-        "importPath": "fact_checker_agent.agent",
-        "description": "fact_checker_agent.agent",
-        "isExtraImport": true,
-        "detail": "fact_checker_agent.agent",
         "documentation": {}
     },
     {
@@ -854,7 +838,7 @@
         "kind": 6,
         "importPath": "fact_checker_agent.agent_states.state",
         "description": "fact_checker_agent.agent_states.state",
-        "peekOfCode": "class Step(TypedDict):\n    \"\"\"\n    Represents a step taken in the research process.\n    \"\"\"\n    id: str\n    description: str\n    status: str\n    type: str\n    description: str\n    search_result: Optional[str]",
+        "peekOfCode": "class Step(TypedDict):\n    \"\"\"\n    Represents a step taken in the research process.\n    \"\"\"\n    id: str\n    description: str\n    status: str\n    type: str\n    search_result: Optional[str]\n    result: Optional[str]",
         "detail": "fact_checker_agent.agent_states.state",
         "documentation": {}
     },
@@ -926,7 +910,7 @@
         "kind": 2,
         "importPath": "fact_checker_agent.utils.models",
         "description": "fact_checker_agent.utils.models",
-        "peekOfCode": "def get_model(state:AgentState):\n    model_name:str = state.get(\"model\")\n    # model_name = \n    print(f\"model_name: {model_name}\")\n    if model_name == \"gpt-3.5-turbo\":\n        model = ChatOpenAI(temperature=0.1,model_name=model_name)\n    elif model_name == \"llama3.5\":\n        model = ChatOllama(temperature=0.1,model_name=model_name)\n    elif model_name == \"claude-3-sonnet-20240229\":\n        model = ChatAnthropic(temperature=0.1,model_name=model_name)",
+        "peekOfCode": "def get_model(state:AgentState):\n    model_name:str = state.get(\"model\")\n    # model_name = \n    print(f\"model_name: {model_name}\")\n    if model_name == \"gpt-3.5-turbo\":\n        # gpt-3.5-turbo-0125\n        # model = ChatOpenAI(temperature=0,model=\"gpt-3.5-turbo\")\n        model = ChatOpenAI(temperature=0,model=model_name)\n    elif model_name == \"gpt-4-turbo\":\n        model = ChatOpenAI(temperature=0,model=model_name)",
         "detail": "fact_checker_agent.utils.models",
         "documentation": {}
     },
